@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ELIMUHURU – full-stack platform with admin panel
 
 ## Setup
@@ -39,3 +40,6 @@ With the server running: `npm test` (needs `ADMIN_EMAIL`/`ADMIN_PASSWORD` in `.e
 
 ## Known gaps
 Website logo upload is not implemented. PDF export uses the browser's Save as PDF from the print dialog (no server-side PDF library). Cover images are stored but not yet displayed on public cards. The `comments` and `notifications` tables exist but have no UI.
+=======
+A user-friendly website that helps students and teachers to find education resources from primary to high school.
+>>>>>>> origin/main
