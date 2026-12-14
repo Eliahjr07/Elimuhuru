@@ -1,45 +1,148 @@
-<<<<<<< HEAD
-# ELIMUHURU – full-stack platform with admin panel
+# ELIMUHURU
 
-## Setup
-1. Install Node 18+ and MySQL 8 (or MariaDB 10.5+). Create a MySQL user that can create databases.
-2. `npm install`
-3. `cp .env.example .env` and fill it in (set `JWT_SECRET`, DB credentials, `ADMIN_EMAIL`, `ADMIN_PASSWORD` of 10+ chars).
-4. `npm run migrate` – creates the database and all 17 tables (safe to re-run).
-5. `npm run seed` – creates roles, education levels, categories, starter subjects, site defaults and the first administrator from `.env`.
-6. `npm start` – open http://localhost:3000. Remove `ADMIN_PASSWORD` from `.env` afterwards.
+### Empowering People Through Education, Technology, and Opportunities.
 
-Admin panel: http://localhost:3000/admin (log in with the seeded admin). The public site starts empty until resources are published. Re-running `npm run seed` is safe and adds default About/Mission/Vision text and FAQs if missing.
+**ELIMUHURU** is an educational resource platform designed to connect students and teachers with accessible, organized, and reliable learning materials. The platform supports learners from primary school to secondary and high school levels by providing educational resources in one convenient place.
 
-## API
-All responses are JSON; errors are `{ "error": "message" }`; lists return `{ data, page, limit, total }`. Auth is an httpOnly SameSite=Strict cookie. Everything under `/api/admin` requires the admin role.
+Our goal is to make learning resources easier to find, access, and use while supporting teachers in preparing and sharing educational materials.
 
-**Public:** `POST /auth/register` (student|teacher), `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `GET /filters`, `GET /resources?category&level&q&page&limit` (published only), `POST /resources/:id/view`, `GET /resources/:id/download`, `GET /content` (About, mission, vision, contact, FAQs, announcements), `POST /feedback`.
+## Mission
 
-**Admin (`/api/admin`):**
-- `GET /stats` – dashboard numbers, recent items, 30-day trends
-- `resources` – `GET/POST /resources`, `GET/PUT/DELETE /resources/:id`, `PATCH /resources/:id/status`, `PATCH /resources/:id/featured`
-- `levels`, `categories`, `subjects`, `faqs`, `announcements` – each `GET /`, `POST /`, `PUT /:id`, `DELETE /:id`
-- `users` – `GET /users?q&role&page`, `POST /users` (create admin or any role), `PUT /users/:id`, `DELETE /users/:id`
-- `feedback` – `GET /feedback?q&state`, `PATCH /feedback/:id` (is_read, is_resolved), `DELETE /feedback/:id`
-- `GET /content`, `PUT /content/:key` (about|mission|vision), `GET/PUT /settings`, `PUT /profile`, `POST /password`
-- `GET /reports?from&to&level&category&subject[&format=csv]`
+To empower people through education, technology, and opportunities by making quality educational resources accessible to everyone.
 
-Uploads: pdf, doc, docx, ppt, pptx, mp4, webm, mov (thumbnails jpg, png, webp), limit `MAX_UPLOAD_MB`; stored with random names and served only via the download endpoint for published resources.
+## Vision
 
-## Security & performance notes
-- **Downloads require sign-in**, enforced in `GET /api/resources/:id/download` (401 `AUTH_REQUIRED` otherwise). Uploaded files live in `uploads/`, outside the public web root, and are only reachable through that endpoint, and only for published resources.
-- Sessions are stored server-side (hashed id in the `sessions` table); logout, deactivation and password change end them immediately.
-- Uploads are checked by extension, size and file signature.
-- Set `TRUST_PROXY=1` in `.env` only when running behind a reverse proxy (otherwise client IPs could be spoofed to dodge rate limits).
-- The public site pages resources from the server (12 at a time, debounced search) and caches filters/content for 30 seconds.
-- `npm run migrate` also adds missing performance indexes safely (no data is touched).
+A skilled, informed, innovative, and empowered society.
 
-## Testing
-With the server running: `npm test` (needs `ADMIN_EMAIL`/`ADMIN_PASSWORD` in `.env`). It checks the download rules, direct-URL access, logout, role checks and upload validation, and cleans up after itself.
+## Key Features
 
-## Known gaps
-Website logo upload is not implemented. PDF export uses the browser's Save as PDF from the print dialog (no server-side PDF library). Cover images are stored but not yet displayed on public cards. The `comments` and `notifications` tables exist but have no UI.
-=======
-A user-friendly website that helps students and teachers to find education resources from primary to high school.
->>>>>>> origin/main
+### For Students
+- Access educational resources from different education levels.
+- Browse and explore lesson notes.
+- Access schemes of work and lesson plans.
+- Find practical guides and learning materials.
+- Access past examination papers.
+- Discover recently uploaded and recommended resources.
+- Continue exploring previously accessed resources.
+- Download learning materials after signing in.
+
+### For Teachers
+- Upload and share educational resources.
+- Organize learning materials by education level, subject, and category.
+- Manage uploaded resources.
+- Share useful academic materials with students.
+
+### Platform Features
+- Clean, responsive, and user-friendly interface.
+- Organized resource management.
+- Search and filtering capabilities.
+- Student and teacher authentication.
+- Admin dashboard for managing platform content.
+- Centralized educational resource library.
+
+## Educational Resources
+
+ELIMUHURU aims to provide resources such as:
+
+- Lesson Notes
+- Schemes of Work
+- Lesson Plans
+- Practical Guides
+- Past Papers
+- Marking Schemes
+- Other educational materials
+
+## Technology Stack
+
+The project uses modern web technologies, including:
+
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Node.js and Express.js
+- **Database:** MariaDB / MySQL
+- **Authentication:** Secure session and authentication mechanisms
+- **Version Control:** Git and GitHub
+
+## Project Structure
+
+The project is organized into different components, including:
+
+- User-side interface
+- Admin dashboard
+- Backend API
+- Database and migrations
+- Resource management
+- Authentication and authorization
+
+## Project Objectives
+
+1. Improve access to educational resources.
+2. Support students in their academic journey.
+3. Help teachers organize and distribute learning materials.
+4. Promote the use of technology in education.
+5. Create a centralized platform for educational content.
+
+## Getting Started
+
+To run the project locally:
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Eliahjr07/Elimuhuru.git
+   ```
+
+2. Navigate into the project directory:
+
+   ```bash
+   cd Elimuhuru
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Configure your environment variables using `.env.example`.
+
+5. Run database migrations:
+
+   ```bash
+   npm run migrate
+   ```
+
+6. Seed the database:
+
+   ```bash
+   npm run seed
+   ```
+
+7. Start the application:
+
+   ```bash
+   npm start
+   ```
+
+## Project Status
+
+ELIMUHURU is under active development. New features, improvements, and educational resources are being added as development progresses.
+
+## Security
+
+- Environment variables and credentials should never be committed to the repository.
+- Authentication and authorization are used to protect restricted resources.
+- Sensitive configuration should be maintained in a local `.env` file.
+
+## Developer
+
+**Eliah Kapyela**
+
+Frontend and Mobile Application Developer
+
+## License
+
+This project is currently under development. Licensing information will be provided separately.
+
+---
+
+**ELIMUHURU — Empowering People Through Education, Technology, and Opportunities.**
